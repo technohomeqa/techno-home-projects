@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<title>Techno Home projects</title>
+<meta name="claude:search" content="A clickable prototype of a contracting company's project control app, in English and Arabic. Switch between four roles, open a project, see money received, spent and left, phases, approved items and entries, add an expense and watch the system approve it or send it to a person. White, deep purple and orange, with a night mode button. Also called a construction ERP or project cost tracker mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<style>
+:root{--p:#443854;--p2:#5d5070;--o:#f67521;--ink:#2c2438;--mute:#6b6279;--line:#e6e2ec;--soft:#f6f4f8;--ok:#1c7a4b;--okb:#e6f4ec;--wait:#8a5200;--waitb:#fff1df;--bad:#b3261e;--badb:#fdeae8;--bg:#fff;--act:#443854;--edge:#cfc8d8;--on:#2c2438;--ont:#fff}
+:root[data-night]{--p:#d9cdea;--p2:#6d5e84;--act:#5a4b70;--ink:#efeaf5;--mute:#b3a9c2;--line:#3a3147;--soft:#292234;--ok:#7fd3a5;--okb:#1d3a2c;--wait:#ffc078;--waitb:#432e14;--bad:#ff9f96;--badb:#47211f;--bg:#1c1724;--edge:#574b69;--on:#efeaf5;--ont:#1c1724}
+[data-night] body{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,34px);line-height:1.2;font-weight:700}h2{font-size:20px;line-height:1.3;font-weight:600}h3{font-size:16px;font-weight:600}
+.in{max-width:1040px;margin:auto;padding-inline:max(16px,3vw)}
+button,select,input{font:inherit;color:inherit;min-height:48px;border-radius:12px;border:1.5px solid var(--edge);background:var(--bg);padding:8px 14px;max-width:100%}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--p)}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.main{background:var(--act);color:#fff;border-color:var(--act)}.main:hover{background:var(--p2)}
+.main:disabled{opacity:.45;cursor:not-allowed}
+.link{border:0;background:none;padding-inline:0;color:var(--p);text-align:start}
+.mute{color:var(--mute);font-size:14px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;padding:3px 12px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.ok{background:var(--okb);color:var(--ok)}.wait{background:var(--waitb);color:var(--wait)}.bad{background:var(--badb);color:var(--bad)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--o);border-radius:9px}.bar i.r{background:var(--bad)}
+svg.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{border-bottom:1px solid var(--line)}header .in{padding-block:10px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;line-height:1.2}.brand img{height:52px;width:auto}[data-night] .brand img{background:#fff;border-radius:12px;padding:3px}.brand small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+nav{border-bottom:1px solid var(--line)}nav .in{display:flex;gap:24px}
+nav button{border:0;border-radius:0;padding:12px 2px;background:none;color:var(--mute);border-bottom:3px solid transparent}nav button[aria-current=page]{color:var(--p);border-color:var(--o)}
+.n{background:var(--o);color:#2c2438;border-radius:99px;padding:0 9px;font-size:14px;margin-inline-start:6px}
+.sample{background:var(--soft);font-size:13px;color:var(--mute)}.sample .in{padding-block:6px}
+</style>
+<div class="sample"><div class="in" id="sample"></div></div>
+<header><div class="in row sp">
+<div class="brand"><img src="emblem.png" alt="Techno Home"><span id="brand"></span></div>
+<div class="row"><label class="row" style="gap:8px"><span class="mute" id="rl"></span><select id="role"></select></label><button id="night" aria-pressed="false"></button><button id="lang"></button></div>
+</div></header>
+<nav><div class="in" id="nav"></div></nav>
+<style>
+main{padding-block:28px 72px;min-height:70vh}
+.card{display:block;width:100%;text-align:start;border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);font-weight:400}
+.list{display:grid;gap:14px;margin-top:20px}
+.hero{background:var(--act);color:#fff;border-radius:22px;padding:clamp(20px,4vw,32px);margin-top:12px}.hero .mute{color:#d9d2e3}
+.big{font-size:clamp(34px,7vw,52px);font-weight:700;line-height:1.1}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:22px;padding-top:18px;border-top:1px solid #6f6284}.three b{display:block;font-size:20px;font-weight:600}
+.tabs{display:flex;gap:8px;margin-block:22px 18px;overflow-x:auto;padding:3px}.tabs button{flex:none;border-radius:99px;background:var(--soft);border-color:var(--soft)}.tabs button[aria-pressed=true]{background:var(--on);color:var(--ont)}
+.note{display:flex;gap:12px;border-radius:16px;padding:16px;margin-top:16px;align-items:flex-start}.note svg{margin-top:2px}
+.it{padding-block:16px;border-bottom:1px solid var(--line)}.it .bar{margin-block:8px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}.kinds button{padding:22px 14px;border-radius:18px;display:grid;gap:10px;justify-items:center;text-align:center}.kinds svg{width:34px;height:34px;color:var(--o)}
+form{display:grid;gap:18px;margin-top:20px;max-width:620px}label.f{display:grid;gap:6px;font-weight:600}label.f input,label.f select{width:100%;font-weight:400}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button[aria-pressed=true]{background:var(--act);color:#fff;border-color:var(--act)}
+.chk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.chk li{display:flex;gap:10px;font-size:15px}.chk svg{color:var(--ok)}.chk .x svg{color:var(--bad)}
+dl{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);margin:0}dt,dd{margin:0;padding-block:12px;border-bottom:1px solid var(--line)}dt{color:var(--mute)}
+#toast{position:fixed;inset-inline:16px;bottom:20px;margin:auto;max-width:460px;background:var(--on);color:var(--ont);border-radius:14px;padding:14px 18px;display:none;z-index:9}
+</style>
+<main class="in" id="app"></main><div id="toast" role="status"></div>
+<script>
+{
+const I={cart:'<path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="16" cy="19.5" r="1.3"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5.500M18 14.500c2 .8 3 2.700 3 5.500"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.600"/>',ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.700 2.700L16 9.500"/>',x:'<path d="M12 4 2.800 20h18.400z"/><path d="M12 10v4.500M12 17.200v.1"/>',cam:'<path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.200"/>'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i);
+const ROLES={owner:['Company owner','مالك الشركة'],ops:['Operations manager','مدير العمليات'],acc:['Accountant','المحاسب'],site:['Site manager','مدير الموقع']};
+const WORK={build:['Building','بناء'],fin:['Finishing','تشطيب'],mnt:['Maintenance','صيانة']};
+const PROP={villa:['Villa','فيلا'],bld:['Building (floors)','عمارة (طوابق)'],rann:['Residential annex','ملحق سكني'],cann:['Commercial annex','ملحق تجاري']};
+const SCOPE={el:['Electrical','كهرباء'],pl:['Plumbing and drainage','سباكة وصرف'],ac:['AC','تكييف'],wp:['Waterproofing','عزل'],pt:['Painting','دهانات'],full:['Full renovation','تجديد شامل']};
+const AREAS=[['Umm Qarn','أم قرن'],['Madinat Khalifa','مدينة خليفة'],['Rawdat Al Hamama','روضة الحمامة'],['Ain Khaled','عين خالد'],['Al Thumama','الثمامة'],['Lusail','لوسيل']];
+const MGR=[['Samir (foreman)','سمير (فورمان)'],['Huda (engineer)','هدى (مهندسة)']];
+/* phase templates: name, share of cost */
+const TP={build:[[['Preparation','التجهيز'],3],[['Foundations','الحفر والأساسات'],17],[['Structure','الهيكل'],31],[['Blockwork','الطابوق'],10],[['Roof and waterproofing','السطح والعزل'],7]],
+fin:[[['MEP first fix','تأسيس كهرباء وسباكة وتكييف'],14],[['Plaster and gypsum','اللياسة والجبس'],9],[['Tiles and marble','السيراميك والرخام'],12],[['Paint','الدهانات'],6],[['Doors, windows, kitchens','أبواب وشبابيك ومطابخ'],15],[['MEP final fix','التشطيب النهائي للكهرباء والسباكة'],8]],
+mnt:[[['Inspection','الفحص'],3],[['Remove old work','إزالة القديم'],10],[['Main works','الأعمال الرئيسية'],62],[['Testing','الاختبار'],10]],end:[[['Handover','التسليم'],2]]};
+/* item rates per m² of built area: name, unit, qty/m², price, template, phase index */
+const TI=[[['Steel rebar','حديد تسليح'],['ton','طن'],.045,2350,'build',2],[['Ready-mix concrete','خرسانة جاهزة'],['m³','م³'],.95,255,'build',2],[['Concrete block 20 cm','طابوق 20 سم'],['pc','حبة'],21,2.6,'build',3],[['Waterproofing membrane','رول عزل'],['roll','رول'],.06,145,'build',4],
+[['Electrical cable 2.5 mm','سلك كهرباء 2.5 مم'],['roll','رول'],.12,145,'fin',0],[['Gypsum board','لوح جبس بورد'],['sheet','لوح'],.5,24,'fin',1],[['Floor tiles','سيراميك أرضيات'],['m²','م²'],1.1,42,'fin',2],[['White emulsion paint','دهان أبيض'],['drum','سطل'],.05,160,'fin',3]];
+const TM={el:[[['Electrical cable 2.5 mm','سلك كهرباء 2.5 مم'],['roll','رول'],.12,145],[['Conduit pipe','ماسورة كهرباء'],['pc','حبة'],1.2,6],[['Distribution board','لوحة توزيع'],['pc','حبة'],.008,900]],pl:[[['PVC pipe 4 inch','ماسورة 4 بوصة'],['pc','حبة'],.2,38]],ac:[[['Split AC unit','مكيف سبليت'],['pc','حبة'],.02,2100]],wp:[[['Waterproofing membrane','رول عزل'],['roll','رول'],.12,145]],pt:[[['White emulsion paint','دهان أبيض'],['drum','سطل'],.06,160]],full:[[['Floor tiles','سيراميك أرضيات'],['m²','م²'],1.1,42],[['White emulsion paint','دهان أبيض'],['drum','سطل'],.06,160]]};
+const RULE={margin:10,big:50000,ret:10,small:10000};
+const ph=(a,b,d,due)=>({n:a,b,d,due}),e=(id,k,n,phs,amt,by,st,x)=>Object.assign({id,k,n,ph:phs,amt,by,st},x);
+const F=TP.build.map(x=>x[0]);
+const start=()=>({ar:0,role:'ops',v:'list',pid:null,tab:'ov',kind:null,no:9,f:{},P:[
+{id:'TH-2026-001',area:AREAS[0],plot:'12',client:['Client A','العميل أ'],work:['build','fin'],prop:'villa',units:2,m2:620,mgr:0,st:'active',val:1450000,start:'2026-08',end:'2027-08',
+ ph:[ph(F[0],40000,100,145000),ph(F[1],210000,100,290000),ph(F[2],380000,65,360000),ph(F[3],120000,0,145000),ph(['MEP','الكهرباء والسباكة والتكييف'],190000,0,218000),ph(['Finishing','التشطيبات'],270000,0,220000),ph(['Handover','التسليم'],20000,0,72000)],
+ it:[{n:TI[0][0],u:TI[0][1],q:28,p:2350,ph:2},{n:TI[1][0],u:TI[1][1],q:620,p:255,ph:2},{n:['Cement 50 kg','أسمنت 50 كجم'],u:['bag','كيس'],q:900,p:16,ph:3},{n:TI[2][0],u:TI[2][1],q:14000,p:2.6,ph:3},{n:TI[3][0],u:TI[3][1],q:40,p:145,ph:3}],
+ sub:[{n:['Foundations team','مقاول الأساسات'],t:100000,ph:1},{n:['Formwork team','مقاول النجارة'],t:260000,ph:2}],
+ en:[e(1,'in',['Client payment 1','دفعة العميل 1'],0,145000,'acc','auto'),e(2,'in',['Client payment 2','دفعة العميل 2'],1,290000,'acc','auto'),e(3,'in',['Client payment 3, part','دفعة العميل 3، جزء'],2,200000,'acc','auto'),
+ e(4,'oth',['Site preparation','تجهيز الموقع'],0,38000,'site','auto'),e(5,'buy',TI[0][0],1,28200,'site','auto',{i:0,q:12}),e(6,'buy',TI[1][0],1,66300,'site','auto',{i:1,q:260}),e(7,'buy',['Cement 50 kg','أسمنت 50 كجم'],1,3200,'site','auto',{i:2,q:200}),e(8,'sub',['Foundations team','مقاول الأساسات'],1,90000,'acc','auto',{s:0}),e(9,'oth',['Staff cost','تكلفة العمالة'],1,16300,'acc','auto'),
+ e(10,'buy',TI[0][0],2,25850,'site','auto',{i:0,q:11}),e(11,'buy',TI[1][0],2,58650,'site','auto',{i:1,q:230}),e(12,'sub',['Formwork team','مقاول النجارة'],2,140000,'acc','yes',{s:1}),e(13,'oth',['Staff cost','تكلفة العمالة'],2,31500,'acc','auto'),
+ e(14,'buy',TI[1][0],2,11680,'site','wait',{i:1,q:40,pr:292,who:'ops',why:[['Price is 292, agreed price is 255 (15% higher)','السعر 292 والمتفق عليه 255 (أعلى بنسبة 15%)']]}),
+ e(15,'ot',['Overtime: 4 workers, 3 hours','عمل إضافي: 4 عمال، 3 ساعات'],2,240,'site','wait',{who:'ops',why:[['Overtime always needs the manager','العمل الإضافي يحتاج موافقة المدير دائمًا']]})]},
+{id:'TH-2026-002',area:AREAS[1],plot:'40',client:['Client B','العميل ب'],work:['mnt'],scope:'el',prop:'villa',units:1,m2:450,mgr:0,st:'active',val:185000,start:'2026-11',end:'2027-02',
+ ph:[ph(['Inspection','الفحص'],3000,100,55500),ph(['Remove old wiring','إزالة الأسلاك القديمة'],12000,100,0),ph(['Conduits and cables','المواسير والأسلاك'],62000,60,64750),ph(['Distribution boards','لوحات التوزيع'],28000,0,0),ph(['Sockets and lights','الأفياش والإنارة'],30000,0,46250),ph(['Testing and handover','الاختبار والتسليم'],5000,0,18500)],
+ it:[{n:TM.el[0][0],u:TM.el[0][1],q:54,p:145,ph:2},{n:TM.el[1][0],u:TM.el[1][1],q:540,p:6,ph:2},{n:TM.el[2][0],u:TM.el[2][1],q:4,p:900,ph:3}],sub:[{n:['Electrical team','مقاول الكهرباء'],t:70000,ph:2}],
+ en:[e(1,'in',['Client payment 1','دفعة العميل 1'],0,55500,'acc','auto'),e(2,'in',['Client payment 2','دفعة العميل 2'],2,64750,'acc','auto'),e(3,'oth',['Inspection and load check','الفحص وحساب الأحمال'],0,2500,'site','auto'),e(4,'oth',['Removal work','أعمال الإزالة'],1,10800,'site','auto'),e(5,'buy',TM.el[0][0],2,5800,'site','auto',{i:0,q:40}),e(6,'sub',['Electrical team','مقاول الكهرباء'],2,34000,'acc','auto',{s:0})]}]});
+let S=start(),chk=null;
+const N=x=>Array.isArray(x)?esc(x[S.ar]):esc(x),T=(a,b)=>S.ar?b:a;
+const num=n=>Math.round(n).toLocaleString('en-US'),Q=n=>`<bdi>${n<0?'−':''}${num(Math.abs(n))}</bdi> ${T('QAR','ر.ق')}`;
+const P=()=>S.P.find(p=>p.id===S.pid),good=x=>x.st==='auto'||x.st==='yes',sum=a=>a.reduce((t,x)=>t+x,0);
+const spent=(p,i)=>sum(p.en.filter(x=>x.k!=='in'&&good(x)&&(i==null||x.ph===i)).map(x=>x.amt));
+const recd=p=>sum(p.en.filter(x=>x.k==='in'&&good(x)).map(x=>x.amt)),bud=p=>sum(p.ph.map(x=>x.b));
+const used=(p,i)=>sum(p.en.filter(x=>x.k==='buy'&&x.i===i&&x.st!=='no').map(x=>x.q));
+const cur=p=>{const i=p.ph.findIndex(x=>x.d<100);return i<0?p.ph.length-1:i};
+const title=p=>`${N(p.area)} · ${T('Plot','قطعة')} <bdi>${esc(p.plot)}</bdi>`;
+const seen=()=>S.P.filter(p=>S.role!=='site'||p.mgr===0);
+const pend=()=>seen().flatMap(p=>[...(p.st==='draft'?[{p}]:[]),...p.en.filter(x=>x.st==='wait').map(x=>({p,x}))]);
+const can=o=>!o.x?S.role==='ops'||S.role==='owner':(S.role===o.x.who||S.role==='owner')&&o.x.by!==S.role;
+const typ=p=>p.work.map(w=>N(WORK[w])).join(' + ')+(p.scope?` (${N(SCOPE[p.scope])})`:'')+' · '+N(PROP[p.prop]);
+const TAG={active:['ok','Active','نشط'],draft:['wait','Waiting for approval','بانتظار الاعتماد']};
+const tag=(c,t,i)=>`<span class="tag ${c}">${i?ic(i):''}${t}</span>`;
+/* what cash is short for the current phase remainder plus the next phase */
+const gap=p=>{const c=cur(p),need=Math.max(0,p.ph[c].b-spent(p,c))+(p.ph[c+1]?.b||0),cash=recd(p)-spent(p);return{c,need,short:Math.max(0,need-cash)}};
+
+/* ---- the decision engine ---- */
+function decide(p,d){const r=[],add=(ok,en,ar,who)=>r.push({ok,t:[en,ar],who});
+ if(d.k==='buy'){const it=p.it[d.i];
+  if(!it)add(0,'This item is not on the approved list','هذه المادة ليست في القائمة المعتمدة','ops');
+  else{const left=it.q-used(p,d.i),up=(d.pr/it.p-1)*100;add(1,'On the approved list','موجودة في القائمة المعتمدة');
+   d.q<=left?add(1,`Quantity is fine, ${num(left)} left`,`الكمية مناسبة، المتبقي ${num(left)}`):add(0,`Only ${num(left)} left on the list`,`المتبقي في القائمة ${num(left)} فقط`,'ops');
+   up<=RULE.margin?add(1,`Price is within ${RULE.margin}% of the agreed price (${it.p})`,`السعر ضمن هامش ${RULE.margin}% من السعر المتفق عليه (${it.p})`):add(0,`Price is ${d.pr}, agreed price is ${it.p} (${Math.round(up)}% higher)`,`السعر ${d.pr} والمتفق عليه ${it.p} (أعلى بنسبة ${Math.round(up)}%)`,'ops')}}
+ if(d.k==='sub'){const s=p.sub[d.s],ok=s.t*p.ph[s.ph].d/100*(1-RULE.ret/100),pd=sum(p.en.filter(x=>x.k==='sub'&&x.s===d.s&&x.st!=='no').map(x=>x.amt)),lf=Math.max(0,ok-pd);
+  d.amt<=lf?add(1,`Within the finished work, ${num(lf)} can be paid now`,`ضمن الأعمال المنجزة، يمكن دفع ${num(lf)} الآن`):add(0,`Only ${num(lf)} can be paid for the finished work (after ${RULE.ret}% retention)`,`يمكن دفع ${num(lf)} فقط عن الأعمال المنجزة (بعد حجز ${RULE.ret}%)`,'ops')}
+ if(d.k==='ot')add(0,'Overtime always needs the manager','العمل الإضافي يحتاج موافقة المدير دائمًا','ops');
+ if(d.k!=='in'){const l=p.ph[d.ph].b-spent(p,d.ph);d.amt<=l?add(1,'Inside the phase budget','ضمن ميزانية المرحلة'):add(0,`Phase budget has only ${num(Math.max(0,l))} left`,`المتبقي في ميزانية المرحلة ${num(Math.max(0,l))} فقط`,'owner');
+  if(d.amt>RULE.big)add(0,`Above ${num(RULE.big)}, so a person must look`,`أعلى من ${num(RULE.big)}، لذلك يجب أن يراجعها شخص`,'owner')}
+ if(d.k==='buy'||d.k==='in')d.photo?add(1,'Photo attached','الصورة مرفقة'):add(0,'Photo of the invoice or receipt is missing','صورة الفاتورة أو الإيصال ناقصة','stop');
+ const w=r.filter(x=>!x.ok).map(x=>x.who);let who=w.includes('owner')?'owner':w.includes('ops')?'ops':null;
+ if(who===S.role)who=who==='ops'?'owner':'ops';
+ return{r,who,stop:w.includes('stop')}}
+const checks=r=>`<ul class="chk">${r.map(x=>`<li class="${x.ok?'':'x'}">${ic(x.ok?'ok':'x')}<span>${N(x.t)}</span></li>`).join('')}</ul>`;
+
+/* ---- screens ---- */
+const V={};
+V.list=()=>{const L=seen(),w=pend().filter(can).length;return`<div class="row sp"><div><h1>${T('Projects','المشاريع')}</h1><p class="mute">${w?T(`${w} waiting for your decision`,`${w} بانتظار قرارك`):T('Nothing is waiting for you','لا يوجد ما ينتظرك')}</p></div>${S.role==='ops'||S.role==='owner'?`<button class="main" data-go="new">${T('New project','مشروع جديد')}</button>`:''}</div>
+<div class="list">${L.map(p=>{const b=bud(p),s=spent(p),g=gap(p);return`<button class="card" data-open="${p.id}"><span class="row sp"><span><h2>${title(p)}</h2><span class="mute">${typ(p)} · <bdi>${p.id}</bdi></span></span>${tag(TAG[p.st][0],T(TAG[p.st][1],TAG[p.st][2]))}</span>
+<span style="display:block;margin-top:16px"><span class="row sp mute"><span>${p.st==='draft'?T('Budget','الميزانية'):T('Now: ','الآن: ')+N(p.ph[cur(p)].n)}</span><span>${T(`${Math.round(s/b*100)}% of budget spent`,`تم صرف ${Math.round(s/b*100)}% من الميزانية`)}</span></span><span class="bar" style="display:block;margin-top:6px"><i style="width:${Math.min(100,s/b*100)}%"></i></span></span></button>`}).join('')}</div>`};
+V.proj=()=>{const p=P();if(!p||!seen().includes(p)){S.v='list';return V.list()}const site=S.role==='site',b=bud(p),s=spent(p),r=recd(p),g=gap(p);
+const tabs=[['ov','Phases','المراحل'],['it','Items','المواد'],['mo','Money','المبالغ'],['de','Details','البيانات']];
+return`<button class="link" data-go="list">${T('← All projects','→ كل المشاريع')}</button>
+<div class="hero"><div class="row sp"><div><h1>${title(p)}</h1><p class="mute">${N(p.client)} · <bdi>${p.id}</bdi></p></div>${tag(TAG[p.st][0],T(TAG[p.st][1],TAG[p.st][2]))}</div>
+<p class="mute" style="margin-top:22px">${site?T('Budget left','المتبقي من الميزانية'):T('Cash left now','النقد المتبقي الآن')}</p><div class="big">${Q(site?b-s:r-s)}</div>
+<div class="three">${(site?[[T('Budget','الميزانية'),b],[T('Spent','المصروف'),s]]:[[T('Received from client','المستلم من العميل'),r],[T('Spent','المصروف'),s],[T('Budget left','المتبقي من الميزانية'),b-s],[T('Client still owes','المتبقي على العميل'),p.val-r]]).map(x=>`<div><span class="mute">${x[0]}</span><b>${Q(x[1])}</b></div>`).join('')}</div></div>
+${p.st==='draft'?`<div class="note wait">${ic('clock')}<div><h3>${T('Check the items and phases, then approve','راجع المواد والمراحل ثم اعتمدها')}</h3><p>${T('After approval, matching purchases clear by themselves.','بعد الاعتماد، تُقبل المشتريات المطابقة تلقائيًا.')}</p>${can({p})?`<button class="main" style="margin-top:12px" data-act="${p.id}">${T('Approve and start','اعتماد وبدء المشروع')}</button>`:''}</div></div>`:
+`${!site&&g.short?`<div class="note bad">${ic('x')}<div><h3>${T('Cash may run short by ','قد ينقص النقد بمقدار ')}${Q(g.short)}</h3><p>${T(`Finishing “${N(p.ph[g.c].n)}” and the next phase needs `,`إنهاء «${N(p.ph[g.c].n)}» والمرحلة التالية يحتاج `)}${Q(g.need)}. ${T('Ask the client for the next payment before starting it.','اطلب الدفعة التالية من العميل قبل البدء.')}</p></div></div>`:''}
+<div style="margin-top:18px"><button class="main" data-go="add">${T('Add expense or payment','إضافة مصروف أو دفعة')}</button></div>`}
+<div class="tabs">${tabs.map(t=>`<button data-tab="${t[0]}" aria-pressed="${S.tab===t[0]}">${T(t[1],t[2])}</button>`).join('')}</div><section>${V['t_'+S.tab](p,site)}</section>`};
+V.t_ov=(p,site)=>{const b=bud(p),c=cur(p);return p.ph.map((x,i)=>{const s=spent(p,i),k=x.b?s/x.b*100:0,over=k>x.d+20&&x.d<100&&s;return`<div class="it"><div class="row sp"><h3>${N(x.n)}</h3>${x.d===100?tag('ok',T('Finished','منتهية'),'ok'):i===c&&p.st==='active'?tag('',T(`${x.d}% done`,`منجز ${x.d}%`)):`<span class="mute">${T('Not started','لم تبدأ')}</span>`}</div>
+<div class="bar"><i class="${k>100?'r':''}" style="width:${Math.min(100,k)}%"></i></div><div class="row sp mute"><span>${T('Spent','المصروف')} ${Q(s)} ${T('of','من')} ${Q(x.b)}</span><span>${T(`${Math.round(x.b/b*100)}% of the project`,`${Math.round(x.b/b*100)}% من المشروع`)}${site||!x.due?'':` · ${T('client pays','دفعة العميل')} ${Q(x.due)}`}</span></div>${over?`<p style="color:var(--bad)">${T('Money is going faster than the work','الصرف أسرع من الإنجاز')}</p>`:''}</div>`}).join('')};
+V.t_it=p=>`<p class="mute">${T('Approved before the start. A purchase that fits this list is cleared automatically.','معتمدة قبل البدء. أي شراء مطابق لهذه القائمة يُقبل تلقائيًا.')}</p>`+p.it.map((x,i)=>{const u=used(p,i),k=u/x.q*100;return`<div class="it"><div class="row sp"><h3>${N(x.n)}</h3><span>${T('Agreed price','السعر المتفق عليه')} <b><bdi>${x.p}</bdi></b> / ${N(x.u)}</span></div><div class="bar"><i class="${k>100?'r':''}" style="width:${Math.min(100,k)}%"></i></div><div class="row sp mute"><span>${T(`Bought ${num(u)} of ${num(x.q)}`,`تم شراء ${num(u)} من ${num(x.q)}`)} ${N(x.u)}</span><span>${T(`${num(Math.max(0,x.q-u))} left`,`المتبقي ${num(Math.max(0,x.q-u))}`)}</span></div></div>`}).join('');
+V.t_mo=(p,site)=>{const L=p.en.filter(x=>!site||x.k!=='in').slice().reverse(),out=p.en.filter(x=>x.k!=='in'),a=out.filter(x=>x.st==='auto').length;return(out.length?`<p class="mute">${T(`${a} of ${out.length} expenses were cleared by the system`,`${a} من ${out.length} مصروفات قُبلت تلقائيًا`)}</p>`:`<p class="mute">${T('No money recorded yet.','لا توجد مبالغ مسجلة بعد.')}</p>`)+L.map(x=>`<div class="it row sp"><div><h3>${N(x.n)}</h3><span class="mute">${N(p.ph[x.ph].n)}${x.q?` · <bdi>${num(x.q)}</bdi> ${x.i!=null&&p.it[x.i]?N(p.it[x.i].u):''}`:''} · ${T('by','بواسطة')} ${N(ROLES[x.by])}</span></div><div style="text-align:end"><b style="color:${x.k==='in'?'var(--ok)':'inherit'}">${x.k==='in'?'+ ':''}${Q(x.amt)}</b><br>${STAT(x)}</div></div>`).join('')};
+const STAT=x=>x.st==='auto'?tag('ok',x.k==='in'?T('Received','مستلمة'):T('Automatic','تلقائي'),'ok'):x.st==='yes'?tag('ok',T('Approved','معتمد'),'ok'):x.st==='no'?tag('bad',T('Rejected','مرفوض')):tag('wait',T('Waiting','بالانتظار'),'clock');
+V.t_de=(p,site)=>`<dl>${[[T('Project number','رقم المشروع'),`<bdi>${p.id}</bdi>`],[T('Location','الموقع'),title(p)],[T('Client','العميل'),N(p.client)],[T('Work','نوع العمل'),typ(p)],[T('Units','عدد الوحدات'),p.units],[T('Built area','مساحة البناء'),`<bdi>${num(p.m2)}</bdi> ${T('m²','م²')}`],[T('Site manager','مدير الموقع'),N(MGR[p.mgr])],...(site?[]:[[T('Contract value','قيمة العقد'),Q(p.val)],[T('Expected profit','الربح المتوقع'),Q(p.val-bud(p))]]),[T('Subcontractors','مقاولو الباطن'),p.sub.length?p.sub.map(s=>N(s.n)+(site?'':' · '+Q(s.t))).join('<br>'):T('None yet','لا يوجد بعد')],[T('Dates','المدة'),p.start?`<bdi>${p.start}</bdi> ${T('to','إلى')} <bdi>${p.end}</bdi>`:T('Not set','غير محددة')]].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+const KIND=[['buy','cart','Material purchase','شراء مواد'],['sub','team','Subcontractor payment','دفعة مقاول باطن'],['ot','clock','Overtime','عمل إضافي'],['in','money','Client payment','دفعة من العميل']];
+V.add=()=>{const p=P(),back=`<button class="link" data-back>${T('← Back','→ رجوع')}</button>`;
+if(!S.kind)return`${back}<h1>${T('What do you want to add?','ماذا تريد أن تضيف؟')}</h1><p class="mute">${title(p)}</p><div class="kinds">${KIND.filter(k=>(k[0]!=='in'||S.role==='acc'||S.role==='owner')&&(k[0]!=='sub'||p.sub.length)).map(k=>`<button data-kind="${k[0]}">${ic(k[1])}${T(k[2],k[3])}</button>`).join('')}</div>`;
+const k=S.kind,o=(id,l,v,t='number',x='')=>`<label class="f">${l}<input id="${id}" type="${t}" value="${v}" ${t==='number'?'inputmode="decimal" min="0" step="any"':''} ${x}></label>`,c=cur(p);
+const phs=`<label class="f">${T('Phase','المرحلة')}<select id="ph">${p.ph.map((x,i)=>`<option value="${i}" ${i===c?'selected':''}>${N(x.n)}</option>`).join('')}</select></label>`;
+const photo=`<button type="button" id="photo" aria-pressed="false" class="row" style="justify-content:center;border-style:dashed">${ic('cam')}<span>${T('Add photo of the invoice (sample)','أضف صورة الفاتورة (تجربة)')}</span></button>`;
+return`${back}<h1>${T(...KIND.find(x=>x[0]===k).slice(2))}</h1><p class="mute">${title(p)}</p><form id="form">${
+k==='buy'?`<label class="f">${T('Item','المادة')}<select id="i">${p.it.map((x,i)=>`<option value="${i}">${N(x.n)}</option>`).join('')}<option value="-1">${T('Something else…','مادة أخرى…')}</option></select></label><div id="oth" hidden>${o('name',T('What is it?','ما هي؟'),'','text','maxlength="60"')}</div><div class="pair">${o('q',T('Quantity','الكمية'),2)}${o('pr',T('Price for one','سعر الوحدة'),p.it[0]?.p||'')}</div>${phs}${photo}`:
+k==='sub'?`<label class="f">${T('Subcontractor','المقاول')}<select id="s">${p.sub.map((x,i)=>`<option value="${i}" ${x.ph===c?'selected':''}>${N(x.n)}</option>`).join('')}</select></label>${o('amt',T('Amount (QAR)','المبلغ (ر.ق)'),10000)}`:
+k==='ot'?`<div class="pair">${o('w',T('Workers','عدد العمال'),3)}${o('h',T('Hours each','ساعات لكل عامل'),2)}${o('rt',T('Rate per hour (QAR)','أجر الساعة (ر.ق)'),20)}</div>${phs}`:
+`${o('amt',T('Amount received (QAR)','المبلغ المستلم (ر.ق)'),160000)}${phs}${photo}`}
+<div id="res" class="note" aria-live="polite"></div><button class="main" id="send">${T('Save','حفظ')}</button></form>`};
+const val=i=>+($(i)?.value||0);
+function draft(){const p=P(),k=S.kind,d={k,ph:val('ph'),photo:$('photo')?.getAttribute('aria-pressed')==='true'};
+ if(k==='buy'){d.i=val('i');d.q=val('q');d.pr=val('pr');d.amt=d.q*d.pr;d.n=d.i<0?($('name').value.trim()||'?'):p.it[d.i].n;if(d.i<0)d.i=null}
+ if(k==='sub'){d.s=val('s');d.amt=val('amt');d.ph=p.sub[d.s].ph;d.n=p.sub[d.s].n}
+ if(k==='ot'){d.amt=val('w')*val('h')*val('rt');d.n=[`Overtime: ${val('w')} workers, ${val('h')} hours`,`عمل إضافي: ${val('w')} عمال، ${val('h')} ساعات`]}
+ if(k==='in'){d.amt=val('amt');d.n=['Client payment','دفعة من العميل']}
+ d.bad=!(d.amt>0)||d.n==='?';return d}
+function live(){if(!$('form')||S.v!=='add')return;const d=draft();if($('oth'))$('oth').hidden=d.i!=null;chk=decide(P(),d);const R=$('res');$('send').disabled=d.bad||chk.stop;
+ R.className='note '+(d.bad||chk.stop?'':chk.who?'wait':'ok');if(d.bad||chk.stop)R.style.background='var(--soft)';else R.style.background='';
+ R.innerHTML=ic(d.bad||chk.stop?'cam':chk.who?'clock':'ok')+`<div><h3>${Q(d.amt||0)} · ${d.bad?T('Fill in the details','أكمل البيانات'):chk.stop?T('Add the photo to continue','أضف الصورة للمتابعة'):chk.who?T('Goes to: ','يذهب إلى: ')+N(ROLES[chk.who]):S.kind==='in'?T('Will be recorded','سيتم تسجيلها'):T('Cleared automatically','يُقبل تلقائيًا')}</h3>${checks(chk.r)}</div>`}
+V.todo=()=>{const L=pend(),m=L.filter(can),o=L.filter(x=>!can(x));const C=({p,x},me)=>!x?`<div class="card"><h2>${T('Start this project?','بدء هذا المشروع؟')}</h2><p class="mute">${title(p)} · ${Q(bud(p))}</p>${me?`<button style="margin-top:14px" data-open="${p.id}">${T('Check items and phases','مراجعة المواد والمراحل')}</button>`:''}</div>`:
+`<div class="card"><div class="row sp"><h2>${N(x.n)}</h2><b>${Q(x.amt)}</b></div><p class="mute">${title(p)} · ${T('from','من')} ${N(ROLES[x.by])}</p><ul class="chk">${x.why.map(w=>`<li class="x">${ic('x')}<span>${N(w)}</span></li>`).join('')}</ul>
+${me?`<div class="row" style="margin-top:16px"><button class="main" data-d="yes" data-p="${p.id}" data-x="${x.id}">${T('Approve','موافقة')}</button>${x.k==='buy'?`<button data-d="learn" data-p="${p.id}" data-x="${x.id}">${x.i==null?T('Approve and add to list','موافقة وإضافة للقائمة'):T('Approve and update the list','موافقة وتحديث القائمة')}</button>`:''}<button data-d="no" data-p="${p.id}" data-x="${x.id}" style="color:var(--bad)">${T('Reject','رفض')}</button></div>`:`<p style="margin-top:12px">${tag('wait',T('Waiting for: ','بانتظار: ')+N(ROLES[x.who]),'clock')}</p>`}</div>`;
+return`<h1>${T('Needs a decision','يحتاج قرارًا')}</h1><p class="mute">${T('Only what the system could not clear by itself.','فقط ما لم يستطع النظام قبوله تلقائيًا.')}</p><div class="list">${m.map(x=>C(x,1)).join('')||`<div class="note ok">${ic('ok')}<h3>${T('Nothing is waiting for you','لا يوجد ما ينتظرك')}</h3></div>`}</div>${o.length?`<h2 style="margin-top:32px">${T('Waiting for others','بانتظار الآخرين')}</h2><div class="list">${o.map(x=>C(x,0)).join('')}</div>`:''}`};
+function plan(f){const w=f.work,small=w.length===1&&w[0]==='mnt'&&f.val<=RULE.small,cost=f.val*.85;let raw=[];
+ if(small)raw=[[['Repair','الإصلاح'],1]];else{for(const k of['build','fin','mnt'])if(w.includes(k))raw.push(...TP[k]);raw.push(...TP.end)}
+ const t=sum(raw.map(x=>x[1])),pr=f.val/raw.length;
+ const phs=raw.map(x=>ph(x[0],Math.round(cost*x[1]/t/100)*100,0,Math.round(f.val*x[1]/t/100)*100));
+ let it=[];const m=f.m2*f.units,off=w.includes('build')?TP.build.length:0;
+ if(!small){it=TI.filter(x=>w.includes(x[4])).map(x=>({n:x[0],u:x[1],q:Math.ceil(x[2]*m),p:x[3],ph:x[5]+(x[4]==='fin'?off:0)}));
+  if(w.includes('mnt')){const mi=phs.length-3;for(const x of TM[f.scope])if(!it.some(y=>y.n[0]===x[0][0]))it.push({n:x[0],u:x[1],q:Math.ceil(x[2]*m),p:x[3],ph:mi})}}
+ return{small,ph:phs,it}}
+V.new=()=>{const f=S.f=Object.assign({area:2,plot:'',client:'',work:['build'],scope:'el',prop:'villa',units:1,m2:400,val:900000,mgr:0},S.f);
+const pk=(k,O,m)=>`<div class="pick">${Object.entries(O).map(([v,n])=>`<button type="button" data-pk="${k}" data-v="${v}" aria-pressed="${m?f[k].includes(v):f[k]===v}">${N(n)}</button>`).join('')}</div>`;
+const o=(id,l,t='number')=>`<label class="f">${l}<input id="n_${id}" data-f="${id}" type="${t}" value="${esc(f[id])}" ${t==='number'?'min="0" inputmode="numeric"':'maxlength="60"'}></label>`;
+return`<button class="link" data-go="list">${T('← All projects','→ كل المشاريع')}</button><h1>${T('New project','مشروع جديد')}</h1><p class="mute">${T('Answer a few questions. The system prepares the phases and items.','أجب عن أسئلة قليلة، والنظام يجهز المراحل والمواد.')}</p>
+<form id="nf"><div class="pair"><label class="f">${T('Area','المنطقة')}<select id="n_area" data-f="area">${AREAS.map((a,i)=>`<option value="${i}" ${+f.area===i?'selected':''}>${N(a)}</option>`).join('')}</select></label>${o('plot',T('Plot number','رقم القطعة'),'text')}</div>${o('client',T('Client name','اسم العميل'),'text')}
+<div><h3>${T('Type of work','نوع العمل')}</h3><p class="mute" style="margin-bottom:8px">${T('Choose one or more','اختر واحدًا أو أكثر')}</p>${pk('work',WORK,1)}</div>${f.work.includes('mnt')?`<div><h3 style="margin-bottom:8px">${T('Which maintenance?','أي نوع صيانة؟')}</h3>${pk('scope',SCOPE)}</div>`:''}
+<div><h3 style="margin-bottom:8px">${T('Property','العقار')}</h3>${pk('prop',PROP)}</div>
+<div class="pair">${o('units',T('Number of units','عدد الوحدات'))}${o('m2',T('Area of one unit (m²)','مساحة الوحدة (م²)'))}</div><div class="pair">${o('val',T('Contract value (QAR)','قيمة العقد (ر.ق)'))}<label class="f">${T('Site manager','مدير الموقع')}<select id="n_mgr" data-f="mgr">${MGR.map((a,i)=>`<option value="${i}" ${+f.mgr===i?'selected':''}>${N(a)}</option>`).join('')}</select></label></div>
+<div class="card" id="pv" style="background:var(--soft);border:0"></div><button class="main" id="mk">${T('Create project','إنشاء المشروع')}</button></form>`};
+const dup=f=>S.P.find(p=>p.area===AREAS[f.area]&&p.plot.trim()===String(f.plot).trim());
+function prev(){if(!$('pv'))return;const f=S.f,ok=f.val>0&&f.m2>0&&f.units>0&&f.work.length,x=ok&&plan(f),t=x&&sum(x.ph.map(y=>y.b)),d=f.plot&&dup(f);$('mk').disabled=!ok||!f.plot.trim()||!f.client.trim();
+$('pv').innerHTML=!ok?T('Fill in the numbers to see the plan.','أدخل الأرقام لعرض الخطة.'):`${d?`<p style="color:var(--bad);margin-bottom:10px">${T('A project already exists on this plot: ','يوجد مشروع على هذه القطعة: ')}<bdi>${d.id}</bdi></p>`:''}<h3>${x.small?T('Small job: starts without a full plan','عمل صغير: يبدأ دون خطة كاملة'):T(`Prepared for you: ${x.ph.length} phases, ${x.it.length} items`,`جاهز لك: ${x.ph.length} مراحل و${x.it.length} مواد`)}</h3><p class="mute">${T('Starting budget','الميزانية المبدئية')} ${Q(t)}</p>${x.ph.map(y=>`<div style="margin-top:12px"><div class="row sp mute" style="color:var(--ink)"><span>${N(y.n)}</span><span>${Q(y.b)}</span></div><div class="bar" style="height:7px"><i style="width:${y.b/Math.max(...x.ph.map(z=>z.b))*100}%"></i></div></div>`).join('')}`}
+
+const isN=()=>document.documentElement.hasAttribute('data-night');
+function nightLabel(){$('night').textContent=isN()?T('Day','نهاري'):T('Night','ليلي');$('night').setAttribute('aria-pressed',isN())}
+function setNight(v){document.documentElement.toggleAttribute('data-night',v);try{localStorage.setItem('th-night',v?1:0)}catch{}nightLabel()}
+try{if(localStorage.getItem('th-night')==='1')document.documentElement.setAttribute('data-night','')}catch{}
+function render(top){document.documentElement.lang=S.ar?'ar':'en';document.documentElement.dir=S.ar?'rtl':'ltr';
+$('sample').textContent=T('Prototype with sample projects and prices. Nothing here is real or saved.','نموذج تجريبي بمشاريع وأسعار افتراضية. لا شيء هنا حقيقي أو محفوظ.');
+$('brand').innerHTML=T('TECHNO HOME<small>Trading and Contracting</small>','تكنو هوم<small>للتجارة والمقاولات</small>');$('rl').textContent=T('View as','عرض كـ');$('lang').textContent=T('العربية','English');nightLabel();
+$('role').innerHTML=Object.entries(ROLES).map(([k,v])=>`<option value="${k}" ${k===S.role?'selected':''}>${N(v)}</option>`).join('');
+const w=pend().filter(can).length;$('app').innerHTML=V[S.v]();
+$('nav').innerHTML=[['list',T('Projects','المشاريع')],['todo',T('Needs a decision','يحتاج قرارًا')+(w?`<span class="n">${w}</span>`:'')]].map(x=>`<button data-go="${x[0]}" ${(S.v==='todo')===(x[0]==='todo')?'aria-current="page"':''}>${x[1]}</button>`).join('');
+live();prev();if(top)scrollTo(0,0)}
+let tm;const toast=t=>{$('toast').textContent=t;$('toast').style.display='block';clearTimeout(tm);tm=setTimeout(()=>$('toast').style.display='none',3800)};
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id==='night')return setNight(!isN());
+if(b.id==='lang'){S.ar=1-S.ar;return render()}
+if(d.go){S.v=d.go;S.kind=null;if(d.go==='new')S.f={};return render(1)}
+if(d.open){S.pid=d.open;S.v='proj';S.tab=P().st==='draft'?'it':'ov';return render(1)}
+if(d.tab){S.tab=d.tab;return render()}
+if(d.kind){S.kind=d.kind;return render(1)}
+if('back'in d){if(S.kind)S.kind=null;else S.v='proj';return render(1)}
+if(b.id==='photo'){b.setAttribute('aria-pressed','true');b.lastElementChild.textContent=T('Photo added','تمت إضافة الصورة');return live()}
+if(d.pk){const f=S.f;if(d.pk==='work'){f.work=f.work.includes(d.v)?f.work.filter(x=>x!==d.v):[...f.work,d.v]}else f[d.pk]=d.v;const y=scrollY;render();return scrollTo(0,y)}
+if(d.act){const p=S.P.find(x=>x.id===d.act);p.st='active';S.tab='ov';toast(T('Project started. Matching purchases now clear automatically.','بدأ المشروع. المشتريات المطابقة تُقبل تلقائيًا الآن.'));return render(1)}
+if(d.d){const p=S.P.find(x=>x.id===d.p),x=p.en.find(y=>y.id===+d.x);x.st=d.d==='no'?'no':'yes';let m=d.d==='no'?T('Rejected. The sender will be told.','تم الرفض وسيتم إبلاغ المرسل.'):T('Approved','تمت الموافقة');
+ if(d.d==='learn'){if(x.i==null){p.it.push({n:x.n,u:['pc','حبة'],q:x.q,p:x.pr,ph:x.ph});x.i=p.it.length-1}else{const i=p.it[x.i];i.p=Math.max(i.p,x.pr);i.q=Math.max(i.q,used(p,x.i))}m=T('Approved. The list is updated, so the next one clears by itself.','تمت الموافقة وتحديث القائمة، والمرة القادمة تُقبل تلقائيًا.')}toast(m);return render()}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='role')return;if(t.id==='i'&&P().it[t.value])$('pr').value=P().it[t.value].p;if(t.dataset.f){const k=t.dataset.f;S.f[k]=k==='plot'||k==='client'?t.value:+t.value;return prev()}live()});
+$('role').addEventListener('change',ev=>{S.role=ev.target.value;S.kind=null;if(S.v==='add')S.v='proj';if(S.v==='new')S.v='list';render(1)});
+document.addEventListener('submit',ev=>{ev.preventDefault();
+if(ev.target.id==='form'){const p=P(),d=draft(),c=decide(p,d);if(d.bad||c.stop)return;p.en.push({...d,id:Math.max(0,...p.en.map(x=>x.id))+1,by:S.role,st:c.who?'wait':'auto',who:c.who,why:c.r.filter(x=>!x.ok).map(x=>x.t)});S.v='proj';S.tab='mo';S.kind=null;toast(c.who?T('Sent to the ','أُرسل إلى ')+ROLES[c.who][S.ar]:d.k==='in'?T('Payment recorded','تم تسجيل الدفعة'):T('Cleared automatically','تم القبول تلقائيًا'));render(1)}
+if(ev.target.id==='nf'){const f=S.f,x=plan(f),id='TH-2026-'+String(S.P.length+1).padStart(3,'0');S.P.push({id,area:AREAS[f.area],plot:f.plot.trim(),client:f.client.trim(),work:[...f.work],scope:f.work.includes('mnt')?f.scope:null,prop:f.prop,units:f.units,m2:f.m2*f.units,mgr:f.mgr,st:x.small?'active':'draft',val:f.val,ph:x.ph,it:x.it,sub:[],en:[]});S.pid=id;S.v='proj';S.tab=x.small?'ov':'it';S.f={};toast(T('Project created: ','تم إنشاء المشروع: ')+id);render(1)}});
+const boot=d=>{if(d?.P){S=d;for(const p of S.P)p.area=AREAS.find(a=>a[0]===p.area[0])||p.area}render()};
+window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
