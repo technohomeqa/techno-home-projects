@@ -783,4 +783,5 @@
 "Finish this stage soon":"یہ مرحلہ جلد مکمل کریں",
 "No client payments are left":"گاہک کی کوئی ادائیگی باقی نہیں",
 "Client is one payment behind":"گاہک کی ایک ادائیگی باقی ہے",
-"Over budget and late":"بجٹ سے زیادہ اور تاخیر"};
+"Over budget and late":"بجٹ سے زیادہ اور تاخیر",
+"Accounting":"حساب کتاب"};

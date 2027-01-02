@@ -778,4 +778,5 @@
 "Finish this stage soon":"এই ধাপ দ্রুত শেষ করুন",
 "No client payments are left":"গ্রাহকের কোনো পেমেন্ট বাকি নেই",
 "Client is one payment behind":"গ্রাহকের একটি পেমেন্ট বাকি",
-"Over budget and late":"বাজেটের বেশি এবং দেরি"};
+"Over budget and late":"বাজেটের বেশি এবং দেরি",
+"Accounting":"হিসাব"};

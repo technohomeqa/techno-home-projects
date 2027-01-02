@@ -705,4 +705,5 @@
 "Finish this stage soon":"Tapusin agad ang yugtong ito",
 "No client payments are left":"Wala nang natitirang bayad ang kliyente",
 "Client is one payment behind":"Isang bayad nang huli ang kliyente",
-"Over budget and late":"Lampas sa budget at huli"};
+"Over budget and late":"Lampas sa budget at huli",
+"Accounting":"Accounting"};
