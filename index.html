@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-night><head><meta charset="utf-8">
+<html lang="ar" dir="rtl" data-night><head><meta charset="utf-8">
 <title>Techno Home projects</title>
 <meta name="claude:search" content="A clickable prototype of a contracting company's project control app, in English, Arabic, Urdu, Hindi, Bengali and Tagalog. Switch between four roles, open a project, follow its phases, approved items and money, add an expense and watch the system approve it or send it to a person. A site manager can record a purchase by photographing the receipt. Simulated activity moves the numbers, each role gets its own notifications with red, orange and green flags, and a data guide shows who enters what, when, where and how. Purple and orange with icons and a colour code for money and status, night mode by default with a day option, and a menu that changes with the role. Also called a construction ERP or project cost tracker mock-up.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -136,7 +136,7 @@ let o=en;if(/[a-z]/i.test(en))for(const[r,v]of PAT[l]){const m=en.match(r);if(m)
 if(MEM.size>4000)MEM.clear();MEM.set(mk,o);return o}
 const N=x=>Array.isArray(x)?esc(tr(x[0],x[1])):esc(x),T=(a,b)=>tr(a,b);
 const canon=v=>{for(const L of Object.values(WHYS))for(const w of L)if(tr(w[0],w[1])===v)return w;return v};
-function setLang(l,then){const go=()=>{$('toast').style.display='none';S.lg=l;S.ar=l==='ar'?1:0;try{localStorage.setItem('th-lang',l)}catch{}then?then():render()};if(['en','ar'].includes(l)||window.LANG?.[l])return go();const s=document.createElement('script');s.src='lang-'+l+'.js';s.onload=go;s.onerror=()=>toast('Could not load this language. Check the internet.');document.head.append(s)}
+function setLang(l,then){const go=()=>{$('toast').style.display='none';S.lg=l;S.ar=l==='ar'?1:0;try{localStorage.setItem('th-lang2',l)}catch{}then?then():render()};if(['en','ar'].includes(l)||window.LANG?.[l])return go();const s=document.createElement('script');s.src='lang-'+l+'.js';s.onload=go;s.onerror=()=>toast('Could not load this language. Check the internet.');document.head.append(s)}
 
 const num=n=>Math.round(n).toLocaleString('en-US'),Q=n=>`<bdi>${n<0?'−':''}${num(Math.abs(n))}</bdi> ${T('QAR','ر.ق')}`;
 const P=()=>S.P.find(p=>p.id===S.pid),good=x=>x.st==='auto'||x.st==='yes'||!!x.rc&&x.st!=='ret',sum=a=>a.reduce((t,x)=>t+x,0);
@@ -663,7 +663,7 @@ $('role').addEventListener('change',ev=>{S.role=ev.target.value;S.hw=null;S.kind
 document.addEventListener('submit',ev=>{ev.preventDefault();
 if(ev.target.id==='form'){const p=P(),d=draft(),c=decide(p,d);if(d.bad||c.stop||c.who&&!d.ex)return;note(d.k==='in'?'in':d.k,p,d.k==='in'?['Client payment recorded','تم تسجيل دفعة العميل']:Array.isArray(d.n)?d.n:[d.n,d.n]);if(d.bk&&!c.who)d.bk.s="ord";p.en.push({...d,id:Math.max(0,...p.en.map(x=>x.id))+1,by:S.role,st:c.who?'wait':'auto',who:c.who,why:c.r.filter(x=>!x.ok).map(x=>x.t)});S.v='proj';S.tab='mo';S.kind=null;toast(c.who?T('Sent to the ','أُرسل إلى ')+tr(ROLES[c.who][0],ROLES[c.who][1]):d.k==='in'?(evN('paid',p,['Client payment received','وصول دفعة من العميل'],[num(d.amt)+' QAR',num(d.amt)+' ر.ق']),T(`Payment recorded. Left in total: ${num(cpay(p).left)} QAR`,`تم تسجيل الدفعة. المتبقي إجمالًا: ${num(cpay(p).left)} ر.ق`)):T('Cleared automatically','تم القبول تلقائيًا'));render(1)}
 if(ev.target.id==='nf'){const f=S.f,x=plan(f),id='TH-2026-'+String(S.P.length+1).padStart(3,'0');S.P.push({id,area:AREAS[f.area],plot:f.plot.trim(),client:f.client.trim(),work:[...f.work],scope:f.work.includes('mnt')?f.scope:null,prop:f.prop,units:f.units,m2:f.m2*f.units,mgr:f.mgr,ex:x.small?null:f.note.trim(),exBy:S.role,st:x.small?'active':'draft',val:f.val,ph:x.ph,it:x.it,sub:[],en:[],on:0,up:Date.now(),card:newCard()});evN('fresh',S.P[S.P.length-1],['New project created','إنشاء مشروع جديد']);note('new',S.P[S.P.length-1],['New project created','تم إنشاء مشروع جديد']);S.pid=id;S.v='proj';S.tab=x.small?'ov':'it';S.f={};toast(T('Project created: ','تم إنشاء المشروع: ')+S.P[S.P.length-1].plot);render(1)}});
-const boot=d=>{let l;try{l=localStorage.getItem('th-lang')}catch{}if(!d?.P&&l&&LANGS[l]&&l!=='en')return setLang(l);if(d?.P&&d.lg&&!['en','ar'].includes(d.lg)&&!window.LANG?.[d.lg]){S=d;return setLang(d.lg,()=>boot(d))}if(d?.P){S=d;for(const p of S.P)p.area=AREAS.find(a=>a[0]===p.area[0])||p.area}render()};
+const boot=d=>{let l;try{l=localStorage.getItem('th-lang2')}catch{}if(!d?.P){S.role='owner';$('role').value='owner';return setLang(LANGS[l]?l:'ar',()=>render(1))}if(d?.P&&d.lg&&!['en','ar'].includes(d.lg)&&!window.LANG?.[d.lg]){S=d;return setLang(d.lg,()=>boot(d))}if(d?.P){S=d;for(const p of S.P)p.area=AREAS.find(a=>a[0]===p.area[0])||p.area}render()};
 window.claude?.hot?.snapshot?.(()=>S);window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script></body></html>
