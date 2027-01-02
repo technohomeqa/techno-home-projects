@@ -770,4 +770,12 @@
 "After this payment":"এই পেমেন্টের পর",
 "Payment recorded. Left in total: {} QAR":"পেমেন্ট লেখা হয়েছে। মোট বাকি: {} রিয়াল",
 "Client payment {}, part":"গ্রাহকের পেমেন্ট {}, আংশিক",
-"What clients still have to pay":"গ্রাহকদের কাছে বাকি"};
+"What clients still have to pay":"গ্রাহকদের কাছে বাকি",
+"The client pays when this stage is finished: {}":"এই ধাপ শেষ হলে গ্রাহক টাকা দেবেন: {}",
+"Finish this stage to ask the client for {}: {}":"গ্রাহকের কাছে {} চাইতে এই ধাপ শেষ করুন: {}",
+"Ask the client for payment {}":"গ্রাহকের কাছে পেমেন্ট {} চান",
+"The stage is finished: ":"ধাপ শেষ হয়েছে: ",
+"Finish this stage soon":"এই ধাপ দ্রুত শেষ করুন",
+"No client payments are left":"গ্রাহকের কোনো পেমেন্ট বাকি নেই",
+"Client is one payment behind":"গ্রাহকের একটি পেমেন্ট বাকি",
+"Over budget and late":"বাজেটের বেশি এবং দেরি"};

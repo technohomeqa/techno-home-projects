@@ -770,4 +770,12 @@
 "After this payment":"इस भुगतान के बाद",
 "Payment recorded. Left in total: {} QAR":"भुगतान दर्ज हुआ। कुल बाकी: {} रियाल",
 "Client payment {}, part":"ग्राहक का भुगतान {}, हिस्सा",
-"What clients still have to pay":"ग्राहकों से लेना बाकी"};
+"What clients still have to pay":"ग्राहकों से लेना बाकी",
+"The client pays when this stage is finished: {}":"यह चरण पूरा होने पर ग्राहक भुगतान करेगा: {}",
+"Finish this stage to ask the client for {}: {}":"ग्राहक से {} मांगने के लिए यह चरण पूरा करें: {}",
+"Ask the client for payment {}":"ग्राहक से भुगतान {} मांगें",
+"The stage is finished: ":"चरण पूरा हो गया: ",
+"Finish this stage soon":"यह चरण जल्दी पूरा करें",
+"No client payments are left":"ग्राहक का कोई भुगतान बाकी नहीं",
+"Client is one payment behind":"ग्राहक का एक भुगतान बाकी है",
+"Over budget and late":"बजट से ज़्यादा और देरी"};

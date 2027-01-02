@@ -697,4 +697,12 @@
 "After this payment":"Pagkatapos ng bayad na ito",
 "Payment recorded. Left in total: {} QAR":"Naitala ang bayad. Kabuuang natitira: {} QAR",
 "Client payment {}, part":"Bayad ng kliyente {}, bahagi",
-"What clients still have to pay":"Babayaran pa ng mga kliyente"};
+"What clients still have to pay":"Babayaran pa ng mga kliyente",
+"The client pays when this stage is finished: {}":"Magbabayad ang kliyente kapag tapos na ang yugtong ito: {}",
+"Finish this stage to ask the client for {}: {}":"Para masingil ang {}, tapusin ang yugtong ito: {}",
+"Ask the client for payment {}":"Singilin sa kliyente ang bayad {}",
+"The stage is finished: ":"Tapos na ang yugto: ",
+"Finish this stage soon":"Tapusin agad ang yugtong ito",
+"No client payments are left":"Wala nang natitirang bayad ang kliyente",
+"Client is one payment behind":"Isang bayad nang huli ang kliyente",
+"Over budget and late":"Lampas sa budget at huli"};

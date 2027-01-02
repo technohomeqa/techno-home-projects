@@ -775,4 +775,12 @@
 "After this payment":"اس ادائیگی کے بعد",
 "Payment recorded. Left in total: {} QAR":"ادائیگی درج ہو گئی۔ کل باقی: {} ریال",
 "Client payment {}, part":"گاہک کی ادائیگی {}، حصہ",
-"What clients still have to pay":"گاہکوں کے ذمے باقی رقم"};
+"What clients still have to pay":"گاہکوں کے ذمے باقی رقم",
+"The client pays when this stage is finished: {}":"یہ مرحلہ مکمل ہونے پر گاہک ادائیگی کرے گا: {}",
+"Finish this stage to ask the client for {}: {}":"گاہک سے {} مانگنے کے لیے یہ مرحلہ مکمل کریں: {}",
+"Ask the client for payment {}":"گاہک سے ادائیگی {} مانگیں",
+"The stage is finished: ":"مرحلہ مکمل ہو گیا: ",
+"Finish this stage soon":"یہ مرحلہ جلد مکمل کریں",
+"No client payments are left":"گاہک کی کوئی ادائیگی باقی نہیں",
+"Client is one payment behind":"گاہک کی ایک ادائیگی باقی ہے",
+"Over budget and late":"بجٹ سے زیادہ اور تاخیر"};
